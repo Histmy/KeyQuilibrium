@@ -41,7 +41,7 @@ public static class TranslationTableCreator
 		_instructions.Add($$"""{ {{_lastKeyCode}}, KKs.{{key}} },""");
 	}
 
-	public static void Run(IHook hook)
+	public static void Run(Hook hook)
 	{
 		_instructions = [];
 		_uniquenessCheck = [];
@@ -125,7 +125,7 @@ public static class TranslationTableCreator
 			return;
 		}
 
-		_lastKeyCode = key.Code;
+		//_lastKeyCode = key.Code; TODO: fix
 		_lastKeyPressed = true;
 	}
 }

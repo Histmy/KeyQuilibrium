@@ -7,5 +7,8 @@ end_of_line = lf
 charset = utf-8
 trim_trailing_whitespace = true
 insert_final_newline = true
-resharper_csharp_place_attribute_on_same_line = never
 max_line_length = off
+
+[*.cs]
+resharper_csharp_place_attribute_on_same_line = never
+csharp_prefer_braces = true:error

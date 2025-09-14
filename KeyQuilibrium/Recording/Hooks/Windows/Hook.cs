@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 
 namespace KeyQuilibrium.Recording.Hooks.Windows;
 
-public class Hook : IHook
+public class Hook : Hooks.Hook
 {
 	private const int WmInput = 0x00FF;
 	private const int WmDestroy = 0x0002;
@@ -14,11 +14,10 @@ public class Hook : IHook
 	private const int RiKeyE1 = 0b100;
 
 	//private Dictionary<string, KeyListener> _whoAsked;
-	private event KeyListener? KeyPressed;
 
 	private readonly INativeMethods _nativeMethods;
 
-	public Hook(INativeMethods nativeMethods)
+	public Hook(INativeMethods nativeMethods) : base(Translator.KeyCodesToKKs)
 	{
 		_nativeMethods = nativeMethods;
 		//_whoAsked = new Dictionary<string, KeyListener>();
@@ -121,12 +120,7 @@ public class Hook : IHook
 				return;
 			}
 
-			Console.WriteLine($"output from keyboard: {raw.header.hDevice}");
-			KeyPressed?.Invoke(new KeyState()
-			{
-				Code = key.Value,
-				Down = (raw.keyboard.Flags & RiKeyDown) > 0
-			});
+			TransmitKey(key.Value, (raw.keyboard.Flags & RiKeyDown) > 0);
 		}
 		finally
 		{
@@ -205,10 +199,5 @@ public class Hook : IHook
 		}
 
 		return output;
-	}
-
-	public void RegisterKeyListener(KeyListener keyListener)
-	{
-		KeyPressed += keyListener;
 	}
 }

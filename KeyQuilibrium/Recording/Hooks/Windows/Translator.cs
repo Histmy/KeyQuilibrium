@@ -4,7 +4,7 @@ public static class Translator
 {
 	// Awful table created with the help of TranslationTableCreator. If the implementation of how hooks makes keys unique changes, it needs to be updated.
 	// There is many keys missing, since I don't have them. I will try to figure something out, but this is enough for the time being.
-	public static readonly Dictionary<uint, KKs> KeyCodeToKKs = new()
+	public static readonly Dictionary<uint, KKs> KeyCodesToKKs = new()
 	{
 		{ 4, KKs.Escape },
 		{ 164, KKs.Backtick },

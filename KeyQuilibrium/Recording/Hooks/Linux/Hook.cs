@@ -2,10 +2,8 @@
 
 namespace KeyQuilibrium.Recording.Hooks.Linux;
 
-public class Hook : IHook
+public class Hook : Hooks.Hook
 {
-	private event KeyListener? KeyPressed;
-
 	[StructLayout(LayoutKind.Sequential)]
 	private struct TimeVal
 	{
@@ -60,11 +58,7 @@ public class Hook : IHook
 			// Awesome thing about this Linux API compared to the Windows one is that there is no need to make the key codes unique, since they already are.
 			// Thanks, Linus, or whoever is responsible for this phenomenal decision.
 
-			KeyPressed?.Invoke(new KeyState
-			{
-				Code = ev.Code,
-				Down = ev.Value == 1
-			});
+			TransmitKey(ev.Code, ev.Value == 1);
 		}
 	}
 
@@ -93,7 +87,7 @@ public class Hook : IHook
 	}
 
 	// Listen for everything
-	public Hook()
+	public Hook() : base(Translator.KeyCodesToKKs)
 	{
 		var devices = EnumerateDevices();
 
@@ -105,13 +99,8 @@ public class Hook : IHook
 	}
 
 	// Listen only for a specific device
-	public Hook(string device)
+	public Hook(string device) : base(Translator.KeyCodesToKKs)
 	{
 		StartListening(device);
-	}
-
-	public void RegisterKeyListener(KeyListener keyListener)
-	{
-		KeyPressed += keyListener;
 	}
 }

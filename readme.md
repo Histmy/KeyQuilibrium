@@ -22,6 +22,7 @@ That is it for now. This is just a starting point, but I hope to make it a great
 - Save usage in a database
 - Create custom layout based exactly on your keyboard
 - Possibility to "unpack" keystrokes that appear as a single key to the system, that are actually a key combination on smaller keyboards (e.g. Fn combos)
+- Possibility to "pack" user-defined key combinations that acutually originate from a single or different key(s) (e.g. turn on/off touchpad button on laptops or the awful "copilot" key)
 - Suggestion of which switches to swap
 - Support for multiple keyboards
 - Awesome UI to display statistics
